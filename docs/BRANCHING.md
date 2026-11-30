@@ -69,6 +69,7 @@ skills/<kebab-case-name>/SKILL.md
 
 ## 5. 当前版本线
 
-- `v0.1.0`（2026-11-30）：`obsidian-vault-save` + `omnicom-serial` + `win-omnicom` 首次入库，
-  对应 `main` 首个 tag。`omnicom-serial` 已在 OmniCOM 1.1.7 实机回归通过
-  （`scripts/regress-windows.ps1` 27/27）；`win-omnicom` 是 Linux 侧变体，待按 1.1.7 实机复测后再改版。
+- `v0.1.0` → `v0.1.2`：建库、索引闭环、命名统一。`v0.2.0`：`obsidian-vault-save` 的 Linux 侧改用 `wlt`。
+- `v0.3.0`（2026-11-30，当前）：新增 `omnicom-serial`（Windows 原生操作 OmniCOM，1.1.7 实机回归
+  `scripts/regress-windows.ps1` 27/27），并随 `dev` 带上 `obsidian-vault-save` 的英文重写。
+  `win-omnicom` 仍是 Linux 侧变体，待按 1.1.7 实机复测后改版（本轮只加状态横幅）。
