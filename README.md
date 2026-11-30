@@ -9,7 +9,8 @@ DeepSeek Harness（DSH）个人 Skill 仓库：存放可在多设备、多会话
 my_agent-skills/
   skills/
     obsidian-vault-save/   # 当前回答总结成 md，按库规约存入 Windows Obsidian 仓库
-    win-omnicom/           # 经 WinLinuxBridge 操作 Windows 串口工作台 OmniCOM
+    omnicom-serial/        # Windows 原生驱动 OmniCOM：CLI 收发/session/传输 + 窗口兜底（1.1.7 实机验证）
+    win-omnicom/           # Linux 侧经 WinLinuxBridge 操作 OmniCOM（待按 1.1.7 实机复测）
   docs/
     BRANCHING.md           # 分支管理规范（必读）
 ```
@@ -19,15 +20,26 @@ my_agent-skills/
 | Skill | 用途 | 来源 |
 | --- | --- | --- |
 | `obsidian-vault-save` | 把当前回答提炼成 md 存入 `D:\Ian.ZHAO\Documents\Quectel_MCU`，按模组/客户/流程归属、命名、标签、索引规则落地；Linux 经 `wlt` 桥中转，Windows 原生直写 | 本仓库 `skills/obsidian-vault-save/SKILL.md` |
-| `win-omnicom` | 在 Linux 侧经 WinLinuxBridge 操作 OmniCOM：发现端口/窗口、收发/monitor/session、传文件、DTR/RTS、GUI 兜底 | 本仓库 `skills/win-omnicom/SKILL.md` |
+| `omnicom-serial` | Windows 原生操作 OmniCOM 1.1.7：端口枚举、send/expect、session 脚本、X/Y/ZMODEM、DTR/RTS 复位、`log`/`screen`/`stats`、窗口兜底（截图/点击/粘贴/按键）；带 `oc.py` 包装与 `regress-windows.ps1` 自检（实机 27/27） | 本仓库 `skills/omnicom-serial/` |
+| `win-omnicom` | 在 Linux 侧经 WinLinuxBridge 操作 OmniCOM：发现端口/窗口、收发/monitor/session、传文件、DTR/RTS、GUI 兜底（**待按 1.1.7 实机复测**） | 本仓库 `skills/win-omnicom/SKILL.md` |
 
 ## 安装（取用）
 
-全局生效（推荐，当前两 Skill 的存放方式）：
+全局生效（推荐，当前三个 Skill 的存放方式）：
 
 ```bash
-cp -r skills/obsidian-vault-save ~/.dsh/skills/obsidian-vault-save/
-cp -r skills/win-omnicom ~/.dsh/skills/win-omnicom/
+# 本机实测路径（DSH 用户级根为 ~/.agents/skills，全机共享）
+cp -r skills/obsidian-vault-save ~/.agents/skills/obsidian-vault-save/
+cp -r skills/omnicom-serial       ~/.agents/skills/omnicom-serial/
+cp -r skills/win-omnicom          ~/.agents/skills/win-omnicom/
+# 老式根 ~/.dsh/skills 同样可用，两者不要同名重复装
+```
+
+装完自检（以 `omnicom-serial` 为例）：
+
+```powershell
+# frontmatter 有 name/description，skill 工具能按名加载，base directory 指向该目录
+powershell -NoProfile -ExecutionPolicy Bypass -File "$HOME\.agents\skills\omnicom-serial\scripts\regress-windows.ps1"
 ```
 
 仅当前项目生效：
@@ -37,7 +49,7 @@ mkdir -p <projectRoot>/.dsh/skills
 cp -r skills/<name> <projectRoot>/.dsh/skills/<name>/
 ```
 
-DSH 本地 Skill 发现优先级：`project-dsh (.dsh/skills)` > `user-dsh (~/.dsh/skills)`。
+DSH 本地 Skill 发现优先级：`project-dsh (.dsh/skills)` > `user-dsh (~/.dsh/skills)`；用户级根还有 `~/.agents/skills`（本机实测生效）。
 同名 Skill 以高优先级目录的为准。
 
 ## 分支管理（摘要）
