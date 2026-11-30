@@ -3,7 +3,19 @@ name: win-omnicom
 description: "Use when operating OmniCOM, the Windows serial workbench, from Linux through WinLinuxBridge (wl): locate the app and its CLI, discover COM ports and current serial settings, send/read/monitor, run scripted sessions, transfer files, toggle DTR/RTS, drive full-screen consoles, or operate its GUI. Discover ports, baud rates, and device commands per task; never hardcode them."
 ---
 
+> **状态（2026-11-30）**：本文件是 **Linux 侧（WinLinuxBridge `wl`）** 变体，**尚未在 OmniCOM 1.1.7 实机复测**。
+> Windows 原生、已在 1.1.7 实机验证（`regress-windows.ps1` 27/27）的版本见
+> [`../omnicom-serial/`](../omnicom-serial/SKILL.md)。
+>
+> 依据 1.1.7 实测，本文件下列说法需要按实机校正（改版时逐条复测）：
+> - `OmniCOM.cmd` 已带 `cli` 分支（`if /i "%~1"=="cli"`）并转发 CLI 退出码，`stdout` 不再丢；
+> - `session --opts '{...}'` 在 1.1.7 不存在（`unrecognized arguments`），波特率走 step 文件顶层或 `set` 步骤；
+> - `--request-id` 不存在，重试没有幂等键；
+> - `OMNICOM_HOME` 是 skill 侧约定，OmniCOM 本身只认 `OMNICOM_DATA_DIR` 与 `OMNICOM_CLI_DIRECT=1`；
+> - 窗口模式下 `cli lines` 会抛 `AttributeError: 'WindowSession' object has no attribute 'state'`，用 `cli state` 或 `session` 的 `line`/`set` 步骤代替。
+
 # 操作 OmniCOM（Windows 串口工作台）
+
 
 ## 这个技能是什么
 
