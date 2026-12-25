@@ -70,6 +70,10 @@ skills/<kebab-case-name>/SKILL.md
 ## 5. 当前版本线
 
 - `v0.1.0` → `v0.1.2`：建库、索引闭环、命名统一。`v0.2.0`：`obsidian-vault-save` 的 Linux 侧改用 `wlt`。
-- `v0.3.0`（2026-11-30，当前）：新增 `omnicom-serial`（Windows 原生操作 OmniCOM，1.1.7 实机回归
+- `v0.3.0`（2026-11-30）：新增 `omnicom-serial`（Windows 原生操作 OmniCOM，1.1.7 实机回归
   `scripts/regress-windows.ps1` 27/27），并随 `dev` 带上 `obsidian-vault-save` 的英文重写。
   `win-omnicom` 仍是 Linux 侧变体，待按 1.1.7 实机复测后改版（本轮只加状态横幅）。
+- `v0.4.0`（2026-12-25，当前）：`obsidian-vault-save` 升级并更名为 `obsidian-knowledge-save`
+  （知识类型/证据状态/适用条件/重复检测/索引流程，修正 frontmatter 描述里的反斜杠转义）；
+  新增 `obsidian-knowledge-retrieve`（本地知识库检索、证据分级与引注）。旧目录
+  `skills/obsidian-vault-save/` 移除，本地安装需改装新名。
