@@ -1,6 +1,6 @@
 ---
 name: obsidian-knowledge-save
-description: 'Extract reusable knowledge from the relevant conversation context, classify it, and save a structured Markdown note into the Obsidian vault D:\Ian.ZHAO\Documents\Quectel_MCU. Supports Windows-native writes and Linux-to-Windows writes through WinLinuxTunnel (wlt). Use when the user asks to save, archive, record, or summarize useful knowledge into Obsidian.'
+description: 'Search, reuse, and save durable knowledge in the Obsidian vault D:\Ian.ZHAO\Documents\Quectel_MCU. Save: extract reusable knowledge from the conversation, classify type/status, route and name the note, write YAML metadata, update indexes, and verify the file. Retrieve: search existing notes, check applicability and verification status, resolve conflicts, and cite note paths. Supports Windows-native access and Linux-to-Windows (wlt) access. Use when the user asks to save, archive, record, or summarize knowledge into Obsidian, or to look up, reuse, or verify existing vault knowledge.'
 ---
 
 # Obsidian Knowledge Save
@@ -15,7 +15,13 @@ The vault serves both humans and AI agents:
 - Agent-readable: consistent YAML metadata, explicit knowledge type and verification status, searchable keywords, applicability conditions, source traceability, and stable links.
 - Low-maintenance: perform only the writes needed for this save operation; do not reorganize the vault or perform unrelated cleanup.
 
-This skill is an **ingestion workflow**, not a general vault maintenance tool and not a substitute for the retrieval guide.
+This skill covers both **saving** (§3–§16) and **retrieving** (`references/retrieval-guide.md`) vault knowledge. It is not a general vault maintenance tool.
+
+### 1.1 Choose the workflow
+
+- **Retrieve** when the user asks what the vault knows, wants prior experience or notes, or when historical evidence could change the answer. First read `references/retrieval-guide.md` and follow its read-only workflow. Do not write notes in retrieval mode.
+- **Save** when the user asks to save, archive, record, or summarize knowledge. Follow §3–§16 of this file.
+- If a task both retrieves and saves, complete the read-only retrieval first, cite what was found, then write only the new or updated note the user requested.
 
 ## 2. Vault and platform rules
 
