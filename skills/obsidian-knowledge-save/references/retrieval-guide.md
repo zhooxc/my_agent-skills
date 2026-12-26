@@ -1,9 +1,6 @@
----
-name: obsidian-knowledge-retrieve
-description: "Search and use the user's Obsidian Quectel_MCU knowledge vault as a local, evidence-aware knowledge base. Retrieve relevant notes, evaluate applicability and verification status, resolve conflicts cautiously, and cite note paths in answers."
----
-
 # Agent Knowledge Retrieval Guide
+
+> Bundled reference for the `obsidian-knowledge-save` skill. Follow this read-only retrieval workflow when searching or reusing vault knowledge; only write notes when the user asks to save them.
 
 ## 1. Purpose
 
@@ -45,7 +42,7 @@ WLT=~/wlt/linux/wlt   # or `wlt`
 "$WLT" status
 ```
 
-Require healthy agent/control/user connectivity and synchronized rules. Use the PowerShell adapter documented in the `obsidian-knowledge-save` skill to search/read Windows-side files.
+Require healthy agent/control/user connectivity and synchronized rules. Use the PowerShell adapter documented in the skill's main `SKILL.md` to search/read Windows-side files.
 
 Do not assume the vault is mounted locally. Do not silently search an unrelated directory if the bridge is unavailable.
 
@@ -250,7 +247,7 @@ If only weakly related notes are found:
 
 When the current task produces new verified knowledge:
 
-- Offer or use the separate `obsidian-knowledge-save` workflow when the user asks to save it.
+- Use the save workflow in `../SKILL.md` when the user asks to save it.
 - Preserve links between the new note and the historical note.
 - Record whether the new result confirms, narrows, contradicts or supersedes the earlier knowledge.
 - Do not silently rewrite the old conclusion.
